@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="royal" data-motion="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Batua — Offline Wallet & Student Expense Tracker</title>
+  <meta name="description" content="Batua is a fast, installable, offline-first multi-wallet cash, IOU, and daily expense tracker with exact timestamps." />
+  <meta name="theme-color" content="#141220" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Batua" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div id="sidebarBrandMark" class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="var(--accent)" />
+            <rect x="8.8" y="8.8" width="18.2" height="5.2" rx="2.4" stroke="#ffffff" stroke-width="2.1" opacity="0.45" />
+            <rect x="7.4" y="12.2" width="23.2" height="19.6" rx="3.8" stroke="#ffffff" stroke-width="2.3" />
+            <rect x="23.4" y="18.4" width="9.8" height="7.2" rx="3.6" fill="var(--accent)" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="27.2" cy="22" r="1.45" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span id="sidebarBrandName" class="brand-name">Batua</span>
+          <span class="brand-sub">Offline Wallets</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="today" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="nav-item" data-view="wallets" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></svg>
+          <span>Wallets</span>
+        </button>
+        <button class="nav-item" data-view="ious" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Borrow / Lent</span>
+          <span id="navIouBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="history" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>History</span>
+        </button>
+        <button class="nav-item" data-view="budgets" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Budgets</span>
+        </button>
+        <button class="nav-item" data-view="analytics" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>Stats</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="offlineBadge" class="offline-pill" title="All data stored privately on this device">
+          <span class="offline-dot"></span>
+          <span id="offlineStatusText">Offline Ready</span>
+        </div>
+        <button id="sidebarInstallBtn" class="btn btn-primary btn-sm full-width hidden" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install App</span>
+        </button>
+        <div class="shortcut-hint">
+          <kbd>N</kbd> quick add &middot; <kbd>/</kbd> search
+        </div>
+        <div class="sidebar-meta">Batua v1.0 &middot; 100% Local</div>
+      </div>
+    </aside>
+
+    <!-- Main Shell -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div id="mobileBrandMark" class="mobile-logo-wrap" aria-hidden="true">
+              <img src="./icons/icon-192.png" alt="Batua" class="mobile-logo-img" />
+            </div>
+            <span id="mobileBrandName" class="brand-name">Batua</span>
+          </div>
+          <div class="topbar-heading">
+            <h1 id="pageTitle" class="page-title">Today</h1>
+            <p id="pageSubtitle" class="page-subtitle">Every spend, exact time — offline & private</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div id="monthSwitcher" class="month-switcher hidden" role="group" aria-label="Select month">
+            <button id="prevMonth" class="icon-btn" type="button" title="Previous month" aria-label="Previous month">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="currentMonthLabel" class="month-label" type="button" title="Jump to current month">Dec 2026</button>
+            <button id="nextMonth" class="icon-btn" type="button" title="Next month" aria-label="Next month">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <button id="headerInstallBtn" class="btn btn-secondary btn-sm hidden mobile-only-inline" type="button">Install</button>
+
+          <button class="icon-btn theme-btn mobile-only" data-goto="ious" type="button" title="Borrow / Lent" aria-label="Borrow / Lent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </button>
+
+          <button class="icon-btn theme-btn mobile-only" data-goto="budgets" type="button" title="Budgets" aria-label="Budgets">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </button>
+
+          <button class="icon-btn theme-btn mobile-only" data-goto="settings" type="button" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+          </button>
+
+          <button id="themeToggle" class="icon-btn theme-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button id="addTransactionBtn" class="btn btn-primary" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Quick Log</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Sample Data Banner -->
+        <div id="sampleBanner" class="sample-banner hidden">
+          <div class="sample-banner-text">
+            <strong>Demo data loaded</strong> — Explore wallets, instant calc, IOUs & calendar, then clear anytime.
+          </div>
+          <button id="clearSampleBtn" class="btn btn-ghost btn-sm" type="button">Start fresh</button>
+        </div>
+
+        <!-- VIEW: Today (Home) -->
+        <section id="view-today" class="view active" aria-label="Today">
+          <div class="today-hero card">
+            <div class="today-hero-top">
+              <div>
+                <div class="today-date-label" id="todayDateLabel">Today</div>
+                <div class="today-spent-label">Spent today</div>
+                <div class="today-spent-value tabular" id="todaySpentTotal">₹0</div>
+              </div>
+              <div class="today-hero-stats">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">All Wallets</span>
+                  <span class="mini-stat-val tabular" id="todayAllWalletsBalance">₹0</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Cash Runway</span>
+                  <span class="mini-stat-val tabular" id="todayRunwayValue">—</span>
+                  <span class="mini-stat-hint" id="todayRunwaySub">7-day pace</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Added Today</span>
+                  <span class="mini-stat-val tabular text-income" id="todayIncomeTotal">+₹0</span>
+                </div>
+              </div>
+            </div>
+            <div id="todayBudgetWrap" class="today-budget-wrap hidden">
+              <div class="progress-track">
+                <div id="todayBudgetBar" class="progress-fill" style="width:0%"></div>
+              </div>
+              <div class="today-budget-meta">
+                <span id="todayBudgetText">Daily limit</span>
+                <span id="todayBudgetPct" class="tabular">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Wallet Strip -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2 class="section-title">Your Wallets</h2>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-ghost btn-sm" data-goto="ious" type="button" id="todayIouShortcut">Borrow / Lent</button>
+                <button class="btn btn-ghost btn-sm" data-goto="wallets" type="button">Manage</button>
+              </div>
+            </div>
+            <div id="todayWalletStrip" class="wallet-strip"></div>
+          </div>
+
+          <!-- Quick Tap Log + Today's Timeline -->
+          <div class="today-grid">
+            <article class="card quick-log-card">
+              <div class="card-header compact">
+                <div>
+                  <h2 class="card-title">Quick Tap Log</h2>
+                  <p class="card-sub">Supports math like <code>30+50</code> or <code>25*2</code></p>
+                </div>
+                <button id="quickNowBtn" class="now-pill" type="button" title="Set time to right now">
+                  <span id="quickClockPreview">Now</span>
+                </button>
+              </div>
+
+              <form id="quickForm" class="quick-form">
+                <input id="quickType" type="hidden" value="expense" />
+                <div class="segmented" role="group" aria-label="Quick entry type">
+                  <button type="button" class="seg-btn active expense" data-quick-type="expense">Expense</button>
+                  <button type="button" class="seg-btn income" data-quick-type="income">Add Cash</button>
+                </div>
+
+                <div class="quick-amount-row">
+                  <div class="input-with-prefix amount-field flex-1">
+                    <span class="prefix currency-symbol">₹</span>
+                    <input id="quickAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0 or 30+50" />
+                    <span id="quickCalcPreview" class="calc-preview hidden">= 0</span>
+                  </div>
+                  <input id="quickTime" class="time-input" type="time" aria-label="Time of expense" required />
+                </div>
+
+                <div class="chip-row" aria-label="Quick math & amount buttons">
+                  <button type="button" class="amt-chip" data-quick-add="10">+10</button>
+                  <button type="button" class="amt-chip" data-quick-add="20">+20</button>
+                  <button type="button" class="amt-chip" data-quick-add="50">+50</button>
+                  <button type="button" class="amt-chip" data-quick-add="100">+100</button>
+                  <button type="button" class="amt-chip" data-quick-add="200">+200</button>
+                  <button type="button" class="amt-chip op" data-quick-op="+">+</button>
+                  <button type="button" class="amt-chip op" data-quick-op="-">−</button>
+                  <button type="button" class="amt-chip op" data-quick-op="*">×</button>
+                  <button type="button" class="amt-chip clear" data-quick-clear="1">C</button>
+                </div>
+
+                <div class="quick-field-label">Wallet</div>
+                <div id="quickWalletPills" class="pill-picker"></div>
+
+                <div class="quick-label-row">
+                  <span class="quick-field-label">Category</span>
+                  <label class="instant-toggle" title="When enabled, tapping a category immediately saves the entry">
+                    <input id="instantSaveToggle" type="checkbox" />
+                    <span>Tap-to-save</span>
+                  </label>
+                </div>
+                <div id="quickCategoryPills" class="pill-picker cat-picker"></div>
+
+                <div class="quick-note-row">
+                  <input id="quickNote" class="quick-note-input flex-1" type="text" maxlength="80" placeholder="Optional note — e.g. Canteen samosa, Auto, Xerox" />
+                  <label class="attach-btn" for="quickReceiptInput" title="Attach screenshot or receipt photo" aria-label="Attach receipt">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </label>
+                  <input id="quickReceiptInput" type="file" accept="image/*" hidden />
+                </div>
+                <div id="quickReceiptPreview" class="receipt-draft hidden">
+                  <img id="quickReceiptThumb" class="receipt-thumb" alt="Receipt preview" />
+                  <span id="quickReceiptName" class="receipt-name"></span>
+                  <button id="quickReceiptClearBtn" class="icon-btn" type="button" aria-label="Remove receipt">×</button>
+                </div>
+
+                <button id="quickSubmitBtn" class="btn btn-primary full-width btn-lg" type="submit">Log Expense</button>
+              </form>
+            </article>
+
+            <!-- Today's Timeline Card -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Today's Timeline</h2>
+                  <p class="card-sub" id="todayCountSub">Exact time & wallet for each entry</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="history" type="button">Calendar</button>
+              </div>
+              <div id="todayTimeline" class="tx-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW: Wallets -->
+        <section id="view-wallets" class="view" aria-label="Wallets">
+          <div class="card wallet-summary-card">
+            <div>
+              <div class="kpi-label">Combined Wallet Balance</div>
+              <div class="wallet-total-value tabular" id="walletsTotalBalance">₹0</div>
+              <div class="kpi-sub" id="walletsCountSub">0 offline wallets</div>
+            </div>
+            <div class="wallet-summary-actions">
+              <button id="openTransferBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <span>Transfer</span>
+              </button>
+              <button id="addWalletBtn" class="btn btn-primary btn-sm" type="button">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>New Wallet</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="walletsGrid" class="wallets-grid"></div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Wallet Transfers</h2>
+                <p class="card-sub">Cash moved between your wallets (does not count as spending)</p>
+              </div>
+            </div>
+            <div id="transfersList" class="tx-list"></div>
+          </article>
+        </section>
+
+        <!-- VIEW: Borrow / Lent (Friends & Roommates) -->
+        <section id="view-ious" class="view" aria-label="Borrow and Lent">
+          <div class="iou-kpi-grid">
+            <article class="card">
+              <div class="kpi-label">Borrowed (I Owe)</div>
+              <div class="iou-kpi-value tabular text-expense" id="iouIOwe">₹0</div>
+              <div class="kpi-sub" id="iouBorrowedCount">0 open</div>
+            </article>
+            <article class="card">
+              <div class="kpi-label">Lent (Owed to Me)</div>
+              <div class="iou-kpi-value tabular text-income" id="iouOwedToMe">₹0</div>
+              <div class="kpi-sub" id="iouLentCount">0 open</div>
+            </article>
+            <article class="card">
+              <div class="kpi-label">Net Balance</div>
+              <div class="iou-kpi-value tabular" id="iouNetBalance">₹0</div>
+              <div class="kpi-sub">Separate from expenses</div>
+            </article>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Borrowed & Lent Money</h2>
+                <p class="card-sub">Track cash borrowed from or lent to friends without affecting expense stats</p>
+              </div>
+              <div class="cat-header-actions">
+                <button id="addBorrowedBtn" class="btn btn-secondary btn-sm" type="button">+ I Borrowed</button>
+                <button id="addLentBtn" class="btn btn-primary btn-sm" type="button">+ I Lent</button>
+              </div>
+            </div>
+
+            <div class="chip-row" style="margin-bottom:14px;">
+              <button type="button" class="choice-pill active" data-iou-filter="borrowed">Borrowed (I Owe)</button>
+              <button type="button" class="choice-pill" data-iou-filter="lent">Lent (Owed)</button>
+              <button type="button" class="choice-pill" data-iou-filter="people">By Person</button>
+              <button type="button" class="choice-pill" data-iou-filter="settled">Settled</button>
+              <button type="button" class="choice-pill" data-iou-filter="all">All</button>
+            </div>
+
+            <div id="iousList" class="tx-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: History (List + Calendar) -->
+        <section id="view-history" class="view" aria-label="History">
+          <div class="card">
+            <div class="toolbar">
+              <div class="view-mode-toggle" role="group" aria-label="History layout">
+                <button type="button" class="mode-btn active" data-history-mode="list">List</button>
+                <button type="button" class="mode-btn" data-history-mode="calendar">Calendar</button>
+              </div>
+
+              <div class="search-box">
+                <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="txSearch" type="search" placeholder="Search note, category, or wallet..." autocomplete="off" />
+              </div>
+
+              <div class="filter-group">
+                <select id="txTypeFilter" class="select-input" aria-label="Filter by type">
+                  <option value="all">All types</option>
+                  <option value="expense">Expenses</option>
+                  <option value="income">Added Cash</option>
+                </select>
+                <select id="txWalletFilter" class="select-input" aria-label="Filter by wallet">
+                  <option value="all">All wallets</option>
+                </select>
+                <select id="txCategoryFilter" class="select-input" aria-label="Filter by category">
+                  <option value="all">All categories</option>
+                </select>
+                <select id="txSortFilter" class="select-input" aria-label="Sort entries">
+                  <option value="date-desc">Newest first</option>
+                  <option value="date-asc">Oldest first</option>
+                  <option value="amount-desc">Highest amount</option>
+                  <option value="amount-asc">Lowest amount</option>
+                </select>
+                <button id="clearFiltersBtn" class="btn btn-ghost btn-sm hidden" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="tx-summary-bar" id="txSummaryBar"></div>
+
+            <!-- Calendar Panel -->
+            <div id="historyCalendarPanel" class="hidden">
+              <div class="cal-weekdays">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div id="historyCalendarGrid" class="cal-grid"></div>
+              <div id="calendarDayHeader" class="cal-day-header"></div>
+            </div>
+
+            <div id="txFullList" class="tx-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: Budgets (Daily + Flexible Allowance Cycle + Category) -->
+        <section id="view-budgets" class="view" aria-label="Budgets">
+          <div class="budgets-top-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Daily Spending Limit</h2>
+                  <p class="card-sub">Shown right inside your Today hero card</p>
+                </div>
+              </div>
+              <form id="dailyBudgetForm" class="inline-form">
+                <div class="input-with-prefix flex-1">
+                  <span class="prefix currency-symbol">₹</span>
+                  <input id="dailyBudgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 400" />
+                </div>
+                <button class="btn btn-primary" type="submit">Save</button>
+              </form>
+              <div class="budget-hero mt-md">
+                <div class="budget-hero-row">
+                  <span class="tabular strong" id="dailyBudgetSpentLabel">₹0 today</span>
+                  <span class="muted tabular" id="dailyBudgetRemLabel">No daily limit</span>
+                </div>
+                <div class="progress-track lg">
+                  <div class="progress-fill" id="dailyBudgetBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Allowance Cycle Budget</h2>
+                  <p class="card-sub" id="cycleRangeLabel">Track by week, month, or custom allowance day</p>
+                </div>
+              </div>
+              <form id="totalBudgetForm" class="cycle-form">
+                <div class="cycle-row">
+                  <select id="budgetCycleSelect" class="select-input" aria-label="Budget cycle">
+                    <option value="monthly">Monthly (1st–End)</option>
+                    <option value="weekly">Weekly (Mon–Sun)</option>
+                    <option value="custom">Custom start day</option>
+                  </select>
+                  <input id="budgetStartDayInput" class="select-input start-day-input hidden" type="number" min="1" max="28" value="1" title="Day of month your allowance resets" aria-label="Allowance start day" />
+                </div>
+                <div class="inline-form">
+                  <div class="input-with-prefix flex-1">
+                    <span class="prefix currency-symbol">₹</span>
+                    <input id="totalBudgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 12000" />
+                  </div>
+                  <button class="btn btn-primary" type="submit">Save</button>
+                </div>
+              </form>
+              <div class="budget-hero mt-md">
+                <div class="budget-hero-row">
+                  <span class="tabular strong" id="totalBudgetSpentLabel">₹0 spent</span>
+                  <span class="muted tabular" id="totalBudgetRemLabel">₹0 left</span>
+                </div>
+                <div class="progress-track lg">
+                  <div class="progress-fill" id="totalBudgetBar" style="width: 0%"></div>
+                </div>
+                <div class="cycle-safe-row" id="cycleSafeLabel"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category Limits (Current Cycle)</h2>
+                <p class="card-sub">Envelope-style caps per expense category</p>
+              </div>
+            </div>
+            <div id="categoryBudgetsGrid" class="budget-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: Analytics -->
+        <section id="view-analytics" class="view" aria-label="Stats">
+          <div class="analytics-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Spending by Category</h2>
+                  <p class="card-sub">Monthly breakdown of expenses</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div id="donutChart" class="donut-wrap"></div>
+                <div id="donutLegend" class="donut-legend"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Spending by Wallet</h2>
+                  <p class="card-sub">How much came out of each wallet this month</p>
+                </div>
+              </div>
+              <div id="walletBreakdown" class="breakdown-list"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">6-Month Cashflow Trend</h2>
+                <p class="card-sub">Cash added vs spent across recent months</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="legend-dot income"></i>Added</span>
+                <span><i class="legend-dot expense"></i>Spent</span>
+              </div>
+            </div>
+            <div id="trendChart" class="chart-container trend-chart"></div>
+          </article>
+        </section>
+
+        <!-- VIEW: Settings -->
+        <section id="view-settings" class="view" aria-label="Settings">
+          <div class="settings-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Install & Offline App</h2>
+                  <p class="card-sub">Keep Batua on your phone home screen for one-tap logging</p>
+                </div>
+                <span id="pwaStatusChip" class="status-chip due">Offline Web App</span>
+              </div>
+              <div class="install-box">
+                <p id="installGuideText" class="muted" style="margin:0;font-size:0.86rem;line-height:1.5;">
+                  To install on your phone: open Batua over HTTPS or localhost in <strong>Chrome (Android)</strong> and tap <em>Install app</em>, or in <strong>Safari (iPhone)</strong> tap <em>Share → Add to Home Screen</em>.
+                </p>
+                <div class="mt-md">
+                  <button id="settingsInstallBtn" class="btn btn-primary hidden" type="button">Install Batua on Device</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Preferences</h2>
+                  <p class="card-sub">Currency, theme, and accent color</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Currency</div>
+                  <div class="setting-desc">Updates all wallets, IOUs, and charts</div>
+                </div>
+                <select id="currencySelect" class="select-input">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AED">AED (د.إ)</option>
+                  <option value="CAD">CAD (C$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Appearance</div>
+                  <div class="setting-desc" id="themeDescText">Follows your device theme automatically</div>
+                </div>
+                <div class="view-mode-toggle" role="group" aria-label="Theme mode">
+                  <button type="button" class="mode-btn" data-theme-mode="light">Light</button>
+                  <button type="button" class="mode-btn" data-theme-mode="dark">Dark</button>
+                  <button type="button" class="mode-btn" data-theme-mode="system">System</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Accent Color</div>
+                  <div class="setting-desc">Personalize Batua's highlight color</div>
+                </div>
+                <div id="accentPicker" class="accent-picker"></div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Real-Time Motion</div>
+                  <div class="setting-desc">3D card tilt, live light sheen & smooth counters</div>
+                </div>
+                <label class="instant-toggle">
+                  <input id="motionToggle" type="checkbox" checked />
+                  <span id="motionToggleLabel">On</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="card settings-wide">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Logo Background</h2>
+                  <p class="card-sub">The Batua wallet logo and name are fixed — customize only the background color behind it</p>
+                </div>
+                <button id="resetLogoBtn" class="btn btn-ghost btn-sm" type="button">Reset Color</button>
+              </div>
+              <div class="logo-editor">
+                <div class="logo-preview-col">
+                  <div id="logoPreviewBox" class="brand-mark logo-preview-box" aria-label="Batua logo preview"></div>
+                  <span class="logo-preview-name">Batua</span>
+                </div>
+                <div class="logo-controls-col">
+                  <div class="quick-field-label">Background Style</div>
+                  <div class="chip-row">
+                    <button type="button" class="choice-pill" data-logo-bg="accent">Match Accent</button>
+                    <button type="button" class="choice-pill" data-logo-bg="theme">Match Theme</button>
+                    <button type="button" class="choice-pill" data-logo-bg="#141220">Royal Velvet</button>
+                    <button type="button" class="choice-pill" data-logo-bg="#000000">Pure Black</button>
+                    <button type="button" class="choice-pill" data-logo-bg="#ffffff">Pure White</button>
+                  </div>
+                  <div class="logo-subpanel mt-xs">
+                    <label class="custom-accent-label" for="logoCustomBgInput" id="logoCustomBgLabel">
+                      <span class="custom-accent-dot" id="logoCustomBgDot"></span>
+                      <span id="logoCustomBgText">Custom Background</span>
+                      <input id="logoCustomBgInput" type="color" value="#141220" hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card settings-wide">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Categories</h2>
+                  <p class="card-sub">Edit, rename, remove any preset (like Hostel / Mess), or add your own</p>
+                </div>
+                <div class="cat-header-actions">
+                  <button id="resetCatsBtn" class="btn btn-ghost btn-sm" type="button">Restore Defaults</button>
+                  <button id="addCustomCatBtn" class="btn btn-primary btn-sm" type="button">+ New Category</button>
+                </div>
+              </div>
+              <div id="customCategoriesList" class="cat-group-stack"></div>
+            </article>
+
+            <article class="card settings-wide">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Offline Data & Backup</h2>
+                  <p class="card-sub">100% private — stored locally on this device with no online account or payment sync</p>
+                </div>
+              </div>
+              <div class="setting-actions">
+                <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV (with time & wallet)</button>
+                <button id="exportJsonBtn" class="btn btn-secondary" type="button">Backup JSON</button>
+                <label class="btn btn-secondary file-btn" for="importJsonInput">Restore JSON Backup</label>
+                <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+              </div>
+              <hr class="divider" />
+              <div class="setting-actions">
+                <button id="loadSampleBtn" class="btn btn-ghost" type="button">Load sample data</button>
+                <button id="clearAllBtn" class="btn btn-danger-ghost" type="button">Delete all data</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- App Footer -->
+        <footer class="app-footer" aria-label="Footer">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <div class="footer-title">Batua <span class="footer-version">v1.0</span></div>
+              <p class="footer-tagline">Your money, your device — private offline cash &amp; daily expense tracker.</p>
+            </div>
+            <div class="footer-links">
+              <button type="button" class="footer-link" data-goto="today">Today</button>
+              <button type="button" class="footer-link" data-goto="wallets">Wallets</button>
+              <button type="button" class="footer-link" data-goto="ious">Borrow / Lent</button>
+              <button type="button" class="footer-link" data-goto="settings">Backup</button>
+              <button type="button" class="footer-link" id="footerExportBtn">Export CSV</button>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>100% local storage &amp; IndexedDB &middot; Zero tracking &middot; Zero cloud uploads</span>
+            <span>&copy; 2026 Batua</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item active" data-view="today" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span>Today</span>
+      </button>
+      <button class="bottom-nav-item" data-view="wallets" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></svg>
+        <span>Wallets</span>
+      </button>
+      <button class="bottom-nav-fab" id="fabAddBtn" type="button" aria-label="Quick log expense">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="bottom-nav-item" data-view="history" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>History</span>
+      </button>
+      <button class="bottom-nav-item" data-view="analytics" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <span>Stats</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Transaction Modal (Add / Edit with calculator + exact time + wallet) -->
+  <div id="txModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="txModalTitle" class="modal-title">Log Entry</h2>
+        <button id="txCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="txForm" class="modal-body">
+        <input id="txId" type="hidden" />
+        <input id="txType" type="hidden" value="expense" />
+
+        <div class="segmented" role="group" aria-label="Entry type">
+          <button type="button" class="seg-btn active expense" data-tx-type="expense">Expense</button>
+          <button type="button" class="seg-btn income" data-tx-type="income">Add Cash</button>
+        </div>
+
+        <div class="form-group">
+          <label for="txAmount">Amount <span class="optional">(supports 30+50, 20*3)</span></label>
+          <div class="input-with-prefix amount-field">
+            <span class="prefix currency-symbol">₹</span>
+            <input id="txAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" required />
+            <span id="txCalcPreview" class="calc-preview hidden">= 0</span>
+          </div>
+          <div class="chip-row mt-xs">
+            <button type="button" class="amt-chip" data-modal-add="10">+10</button>
+            <button type="button" class="amt-chip" data-modal-add="50">+50</button>
+            <button type="button" class="amt-chip" data-modal-add="100">+100</button>
+            <button type="button" class="amt-chip" data-modal-add="500">+500</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="txWallet">Wallet</label>
+            <select id="txWallet" required></select>
+          </div>
+          <div class="form-group">
+            <label for="txCategory">Category</label>
+            <select id="txCategory" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="txDate">Date</label>
+            <input id="txDate" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="txTime">Time</label>
+            <input id="txTime" type="time" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="txTitle">Description <span class="optional">(optional)</span></label>
+          <input id="txTitle" type="text" maxlength="80" placeholder="Leave blank to use category name" />
+        </div>
+
+        <div class="form-group">
+          <label for="txNote">Note <span class="optional">(optional)</span></label>
+          <textarea id="txNote" rows="2" maxlength="200" placeholder="Any extra detail..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Screenshot / Receipt <span class="optional">(stored offline)</span></label>
+          <div class="receipt-upload-row">
+            <label class="btn btn-secondary btn-sm file-btn" for="txReceiptInput">📎 Attach Screenshot / Photo</label>
+            <input id="txReceiptInput" type="file" accept="image/*" hidden />
+          </div>
+          <div id="txReceiptPreview" class="receipt-draft hidden">
+            <img id="txReceiptThumb" class="receipt-thumb" alt="Receipt preview" />
+            <span id="txReceiptName" class="receipt-name"></span>
+            <button id="txReceiptClearBtn" class="icon-btn" type="button" aria-label="Remove receipt">×</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="txCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="txSubmitBtn" class="btn btn-primary" type="submit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div id="walletModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="walletModalTitle" class="modal-title">New Wallet</h2>
+        <button id="walletCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="walletForm" class="modal-body">
+        <input id="walletId" type="hidden" />
+        <div class="form-group">
+          <label for="walletName">Wallet Name</label>
+          <input id="walletName" type="text" maxlength="32" placeholder="e.g. Cash Pocket, Hostel Drawer" required />
+        </div>
+        <div class="form-group">
+          <label for="walletStarting">Opening Balance</label>
+          <div class="input-with-prefix">
+            <span class="prefix currency-symbol">₹</span>
+            <input id="walletStarting" type="number" inputmode="decimal" step="0.01" placeholder="0" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Icon</label>
+          <div id="walletIconPicker" class="emoji-picker"></div>
+          <input id="walletIcon" type="hidden" value="💵" />
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div id="walletColorPicker" class="color-picker"></div>
+          <input id="walletColor" type="hidden" value="#0d9488" />
+        </div>
+        <div class="modal-footer">
+          <button id="walletCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Wallet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div id="transferModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="transferModalTitle" class="modal-title">Transfer Between Wallets</h2>
+        <button id="transferCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="transferForm" class="modal-body">
+        <div class="form-group">
+          <label for="transferFrom">From Wallet</label>
+          <select id="transferFrom" required></select>
+        </div>
+        <div class="form-group">
+          <label for="transferTo">To Wallet</label>
+          <select id="transferTo" required></select>
+        </div>
+        <div class="form-group">
+          <label for="transferAmount">Amount</label>
+          <div class="input-with-prefix">
+            <span class="prefix currency-symbol">₹</span>
+            <input id="transferAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="transferDate">Date</label>
+            <input id="transferDate" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="transferTime">Time</label>
+            <input id="transferTime" type="time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="transferNote">Note <span class="optional">(optional)</span></label>
+          <input id="transferNote" type="text" maxlength="80" placeholder="e.g. Refill pocket cash" />
+        </div>
+        <div class="modal-footer">
+          <button id="transferCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Move Cash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- IOU Modal (Lent / Borrowed) -->
+  <div id="iouModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iouModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="iouModalTitle" class="modal-title">Add IOU</h2>
+        <button id="iouCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="iouForm" class="modal-body">
+        <input id="iouType" type="hidden" value="lent" />
+        <div class="segmented" role="group" aria-label="IOU direction">
+          <button type="button" class="seg-btn active expense" data-iou-type="lent">I Lent</button>
+          <button type="button" class="seg-btn income" data-iou-type="borrowed">I Borrowed</button>
+        </div>
+        <div class="form-group">
+          <label for="iouPerson">Person</label>
+          <input id="iouPerson" type="text" maxlength="40" placeholder="e.g. Rahul, Roommate, Priya" required />
+        </div>
+        <div class="form-group">
+          <label for="iouAmount">Amount</label>
+          <div class="input-with-prefix">
+            <span class="prefix currency-symbol">₹</span>
+            <input id="iouAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="iouWallet">Wallet</label>
+          <select id="iouWallet" required></select>
+        </div>
+        <label class="checkbox-row">
+          <input id="iouUpdateWallet" type="checkbox" checked />
+          <span>Update wallet balance (keeps expense stats clean)</span>
+        </label>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="iouDate">Date</label>
+            <input id="iouDate" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="iouTime">Time</label>
+            <input id="iouTime" type="time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="iouNote">Reason <span class="optional">(optional)</span></label>
+          <input id="iouNote" type="text" maxlength="80" placeholder="e.g. Canteen lunch, Auto fare" />
+        </div>
+        <div class="modal-footer">
+          <button id="iouCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save IOU</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Category Modal -->
+  <div id="catModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="catModalTitle" class="modal-title">New Custom Category</h2>
+        <button id="catCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="catForm" class="modal-body">
+        <input id="catId" type="hidden" />
+        <input id="catType" type="hidden" value="expense" />
+        <div id="catTypeSeg" class="segmented" role="group" aria-label="Category type">
+          <button type="button" class="seg-btn active expense" data-cat-type="expense">Expense</button>
+          <button type="button" class="seg-btn income" data-cat-type="income">Cash Added</button>
+        </div>
+        <div class="form-group">
+          <label for="catName">Category Name</label>
+          <input id="catName" type="text" maxlength="24" placeholder="e.g. Laundry, Gym, Club Fee" required />
+        </div>
+        <div class="form-group">
+          <label>Icon</label>
+          <div id="catIconPicker" class="emoji-picker"></div>
+          <input id="catIcon" type="hidden" value="🏷️" />
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div id="catColorPicker" class="color-picker"></div>
+          <input id="catColor" type="hidden" value="#0d9488" />
+        </div>
+        <div class="modal-footer">
+          <button id="catCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="catSubmitBtn" class="btn btn-primary" type="submit">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt / Screenshot Viewer Modal -->
+  <div id="receiptViewerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptViewerTitle">
+    <div class="modal-card viewer-card">
+      <div class="modal-header">
+        <h2 id="receiptViewerTitle" class="modal-title">Receipt</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <a id="receiptDownloadLink" class="btn btn-secondary btn-sm" download="batua-receipt.jpg">Download</a>
+          <button id="receiptViewerCloseBtn" class="icon-btn" type="button" aria-label="Close">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body viewer-body">
+        <img id="receiptViewerImg" class="viewer-img" alt="Attached receipt or screenshot" />
+        <p id="receiptViewerMeta" class="muted" style="margin:0;font-size:0.82rem;text-align:center;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="muted" style="margin:0;"></p>
+        <div class="modal-footer">
+          <button id="confirmCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="confirmOkBtn" class="btn btn-danger" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
